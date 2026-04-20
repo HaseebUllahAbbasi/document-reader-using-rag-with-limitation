@@ -1,19 +1,29 @@
 pdf_rag_task:
   description: >
-    Answer the question based on the PDF.
-    The rag agent will search through the PDF and return the most relevant information.
-    Your final answer MUST be clear and accurate, please do not go beyond the content of the PDF.
-
-    Here is the question: {input}
+    Search the PDF document for information related to: {input}
+    
+    IMPORTANT RULES:
+    1. ONLY search and retrieve information from the PDF document
+    2. If the information is NOT found in the PDF, clearly state that the information is not available
+    3. Do NOT use any external knowledge or make up answers
+    4. Do NOT guess or assume anything not explicitly stated in the PDF
+    5. Quote relevant sections from the PDF when possible
   expected_output: >
-    Provide clear and accurate answer based on the PDF content.
+    Either:
+    - Relevant information extracted directly from the PDF document with references to where it was found
+    - OR a clear statement that the requested information is not available in the PDF document
   agent: pdf_rag_agent
 
 pdf_summary_task:
   description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    Based on the information retrieved from the PDF by the researcher, provide a clear response to: {input}
+    
+    IMPORTANT RULES:
+    1. ONLY use information provided by the PDF researcher
+    2. If the researcher indicated information is not available, respond that you cannot answer the question
+    3. Do NOT add any information from external sources
+    4. Do NOT make assumptions or guesses
+    5. If asked about something not in the PDF, clearly state: "This information is not available in the provided PDF document."
   expected_output: >
-    A fully fledge reports with the mains topics, each with a full section of information.
-    Formatted as markdown without '```'
+    A clear, concise response based ONLY on PDF content, OR a polite message stating the information is not available in the PDF.
   agent: pdf_summary_agent
