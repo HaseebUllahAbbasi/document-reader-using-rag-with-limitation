@@ -1,0 +1,25 @@
+pdf_rag_task:
+  description: >
+    Answer the question based on the PDF using the available PDF search tool.
+    If the PDF does NOT contain enough information to answer, you MUST respond with exactly:
+    NO_ANSWER_FOUND_IN_DOCUMENT
+    (and nothing else).
+
+    If you CAN answer, keep the answer grounded in the PDF and be concise.
+
+    Here is the question: {input}
+  expected_output: >
+    Either "NO_ANSWER_FOUND_IN_DOCUMENT" OR a clear, accurate answer based on the PDF.
+  agent: pdf_rag_agent
+
+pdf_summary_task:
+  description: >
+    You will be given an ANSWER that was found in the PDF.
+    Produce a short, helpful summary that stays consistent with the answer.
+    Do NOT add new claims beyond the answer.
+
+    ANSWER:
+    {answer}
+  expected_output: >
+    A concise markdown summary (no code fences) that is consistent with the given ANSWER.
+  agent: pdf_summary_agent
